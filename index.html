@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- عدّل عنوان الصفحة في المتصفح من هنا -->
+    <title>Ashary City Stories - Apps on Google Play</title>
+     <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000f1">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Google Sans / Roboto & Cairo للعربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Symbols Outlined -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Roboto', 'Cairo', 'sans-serif'],
+                        display: ['Outfit', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        playBlue: '#0B57D0',
+                        playBlueHover: '#0842A0',
+                        playGreen: '#01875F',
+                        playLightBlue: '#C2E7FF',
+                        playText: '#1F1F1F',
+                        playSubtext: '#444746',
+                        playBorder: '#C4C7C5',
+                        playCardBorder: '#E0E3E1',
+                        playSurface: '#F8FAFD',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* إخفاء شريط التمرير الأفقي للصور مع إبقاء التمرير سلساً */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-fast {
+            animation: spin 0.9s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-white text-playText font-sans antialiased selection:bg-playLightBlue selection:text-playBlue">
+
+    <!-- =========================================================================
+         1. الشريط العلوي الرسمي لمتجر Google Play Store (يتجاوب مع الكمبيوتر والموبايل)
+         ========================================================================= -->
+    <header class="sticky top-0 z-40 bg-white border-b border-gray-200/80 w-full">
+        <div class="max-w-[1360px] mx-auto px-4 lg:px-8 h-14 lg:h-16 flex items-center justify-between">
+            
+            <!-- الجانب الأيسر: أيقونة المتجر + الاسم + روابط الكمبيوتر -->
+            <div class="flex items-center gap-6 lg:gap-8">
+                <!-- شعار Google Play Store -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0">
+                    <svg class="w-6 h-6 lg:w-7 lg:h-7 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3.609 1.814L13.792 12 3.61 22.186a1.77 1.77 0 0 1-.423-1.153V2.967c0-.447.164-.855.422-1.153z" fill="#4285F4"/>
+                        <path d="M17.242 8.55L13.792 12l3.45 3.45 3.897-2.226c.744-.425.744-1.523 0-1.948L17.242 8.55z" fill="#FBBC04"/>
+                        <path d="M3.609 22.186L13.792 12l3.45 3.45-12.164 6.95c-.553.316-1.147.167-1.469-.214z" fill="#EA4335"/>
+                        <path d="M3.609 1.814c.322-.381.916-.53 1.47-.214l12.163 6.95-3.45 3.45L3.609 1.814z" fill="#34A853"/>
+                    </svg>
+                    <span class="font-display text-[17px] lg:text-[21px] font-medium tracking-tight text-[#5F6368]">
+                        Google Play Store
+                    </span>
+                </a>
+
+                <!-- روابط تنقل متجر Google Play (تظهر على شاشات الكمبيوتر فقط >= 900px) -->
+                <nav class="hidden md:flex items-center gap-6 h-16 text-[14px] font-medium text-[#5F6368]">
+                    <a href="#" class="h-full flex items-center border-b-[3px] border-playBlue text-playBlue px-1">Games</a>
+                    <a href="#" class="h-full flex items-center border-b-[3px] border-transparent hover:text-playText px-1 transition-colors">Apps</a>
+                    <a href="#" class="h-full flex items-center border-b-[3px] border-transparent hover:text-playText px-1 transition-colors">Movies</a>
+                    <a href="#" class="h-full flex items-center border-b-[3px] border-transparent hover:text-playText px-1 transition-colors">Books</a>
+                    <a href="#" class="h-full flex items-center border-b-[3px] border-transparent hover:text-playText px-1 transition-colors">Children</a>
+                </nav>
+            </div>
+
+            <!-- الجانب الأيمن: أدوات البحث والحساب على الكمبيوتر / زر المشاركة على الهاتف -->
+            <div class="flex items-center gap-2 lg:gap-3">
+                <!-- أيقونات الكمبيوتر (بحث + مساعدة + صورة الحساب) -->
+                <button onclick="showToast('Search Google Play Store')" class="hidden md:flex w-10 h-10 rounded-full items-center justify-center hover:bg-gray-100 text-[#5F6368] transition-colors" aria-label="Search">
+                    <span class="material-symbols-outlined text-[22px]">search</span>
+                </button>
+                <button onclick="openAboutModal()" class="hidden md:flex w-10 h-10 rounded-full items-center justify-center hover:bg-gray-100 text-[#5F6368] transition-colors" aria-label="Help">
+                    <span class="material-symbols-outlined text-[22px]">help</span>
+                </button>
+                <button onclick="shareGame()" class="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-playBorder text-xs font-medium text-playBlue hover:bg-blue-50 transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">share</span>
+                    <span>Share</span>
+                </button>
+                <div class="hidden md:flex w-8 h-8 rounded-full bg-playBlue text-white text-xs font-bold items-center justify-center shadow-xs">
+                    G
+                </div>
+
+                <!-- قائمة الثلاث نقاط للهاتف فقط (< 768px) -->
+                <div class="relative md:hidden">
+                    <button onclick="toggleMenuDropdown()" class="w-9 h-9 -mr-1 rounded-full flex items-center justify-center hover:bg-gray-100 text-playText" aria-label="More options">
+                        <span class="material-symbols-outlined text-[22px]">more_vert</span>
+                    </button>
+                    <div id="menu-dropdown" class="hidden absolute right-0 mt-1 w-44 bg-white rounded-2xl shadow-xl border border-gray-100 py-1.5 z-50">
+                        <button onclick="shareGame(); toggleMenuDropdown();" class="w-full px-4 py-2.5 text-left text-sm flex items-center gap-3 hover:bg-gray-50 text-playText">
+                            <span class="material-symbols-outlined text-[19px]">share</span>
+                            <span>Share</span>
+                        </button>
+                        <button onclick="shareGame(); toggleMenuDropdown();" class="w-full px-4 py-2.5 text-left text-sm flex items-center gap-3 hover:bg-gray-50 text-playText">
+                            <span class="material-symbols-outlined text-[19px]">content_copy</span>
+                            <span>Copy link</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط الرجوع السريع للهواتف فقط (مطابق لتطبيق الموبايل) -->
+    <div class="md:hidden px-4 pt-2 pb-1 flex items-center justify-between">
+        <button onclick="showToast('Viewing game store page')" class="w-9 h-9 -ml-2 rounded-full flex items-center justify-center hover:bg-gray-100 active:bg-gray-200 transition-colors" aria-label="Back">
+            <span class="material-symbols-outlined text-[22px] text-playText">arrow_back</span>
+        </button>
+    </div>
+
+    <!-- =========================================================================
+         2. حاوية الصفحة الرئيسية (تتمدد بعرض 1200px على الكمبيوتر وعمود واحد على الهاتف)
+         ========================================================================= -->
+    <div class="max-w-[1200px] mx-auto px-5 lg:px-8 pt-1 lg:pt-8 pb-24 lg:pb-16">
+
+        <!-- =====================================================================
+             قسم البطل العلوي (HERO SECTION): اسم اللعبة + المطور + الأيقونة + زر التثبيت
+             ===================================================================== -->
+        <section class="mb-7 lg:mb-10">
+            <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+                
+                <!-- بيانات اللعبة والأيقونة -->
+                <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
+                    
+                    <!-- أيقونة اللعبة على الكمبيوتر (تظهر كبيرة 110px بجانب العنوان على الكمبيوتر فقط) -->
+                    <img src="ashary.png"
+                         onerror="this.src='https://placehold.co/200x200/0B57D0/FFFFFF?text=GAME'"
+                         alt="Game Icon Desktop"
+                         class="hidden lg:block w-[112px] h-[112px] rounded-[24px] object-cover shadow-md border border-gray-100 shrink-0">
+
+                    <div class="space-y-3 lg:space-y-2">
+                        <div>
+                            <!-- عدّل اسم المطور أو الاستوديو من هنا -->
+                            <a href="#support-section" class="inline-block text-[14px] lg:text-[16px] font-medium text-playBlue hover:underline mb-0.5">
+                                Agamy.Dev
+                            </a>
+                            
+                            <!-- عدّل اسم اللعبة الرئيسي من هنا -->
+                            <h1 id="game-title" class="font-display text-[28px] sm:text-[34px] lg:text-[48px] leading-[1.15] font-normal lg:font-medium text-playText tracking-[-0.015em]">
+                                Ashary City Stories
+                            </h1>
+                        </div>
+
+                        <!-- صف الأيقونة والإحصائيات (مطابق للهاتف + متكامل للكمبيوتر) -->
+                        <div class="flex items-center gap-4 lg:gap-6 pt-1">
+                            <!-- أيقونة اللعبة على الهاتف (تظهر على الهواتف فقط) -->
+                            <img id="game-icon"
+                                 src="ashary.png"
+                                 onerror="this.src='icon.png'"
+                                 alt="Game Icon Mobile"
+                                 class="lg:hidden w-[68px] h-[68px] rounded-[16px] object-cover shadow-xs border border-gray-100 shrink-0">
+
+                            <!-- أعمدة البيانات: الحالة/الحجم + التصنيف العمري -->
+                            <div class="flex items-center gap-5 lg:gap-7 text-playText">
+                                <!-- العمود 1: الحالة وحجم ملف الـ APK -->
+                                <div class="flex flex-col items-start">
+                                    <div class="flex items-center gap-1.5 h-6">
+                                        <span class="material-symbols-outlined text-[20px] text-playText">event_available</span>
+                                        <!-- عدّل حجم ملف الـ APK هنا -->
+                                        <span class="text-[13px] lg:text-[14px] font-medium">32 MB</span>
+                                    </div>
+                                    <!-- عدّل حالة الإصدار أو رقم النسخة هنا -->
+                                    <span class="text-[12px] text-playSubtext mt-0.5">Coming soon</span>
+                                </div>
+
+                                <!-- خط فاصل عمودي -->
+                                <div class="h-8 w-[1px] bg-gray-200"></div>
+
+                                <!-- العمود 2: التصنيف العمري -->
+                                <div class="flex flex-col items-start">
+                                    <div class="h-6 flex items-center">
+                                        <!-- عدّل رمز العمر داخل المربع هنا -->
+                                        <span class="inline-flex items-center justify-center border-[1.5px] border-playText text-[11px] font-bold px-1.5 py-0 leading-tight rounded-[2px]">
+                                            +12
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center gap-1 text-[12px] text-playSubtext mt-0.5">
+                                        <!-- عدّل نص التصنيف العمري هنا -->
+                                        <span>Rated for 12+</span>
+                                        <span class="material-symbols-outlined text-[13px] text-playSubtext">info</span>
+                                    </div>
+                                </div>
+
+                                <!-- عمود إضافي يظهر على الكمبيوتر فقط: نوع الملف -->
+                                <div class="hidden lg:block h-8 w-[1px] bg-gray-200"></div>
+                                <div class="hidden lg:flex flex-col items-start">
+                                    <div class="flex items-center gap-1 h-6">
+                                        <span class="material-symbols-outlined text-[20px] text-playText">android</span>
+                                        <span class="text-[14px] font-medium">Android APK</span>
+                                    </div>
+                                    <span class="text-[12px] text-playSubtext mt-0.5">Direct Official Build</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- منطقة زر التثبيت (Install APK) -->
+                <div class="w-full lg:w-[290px] shrink-0 space-y-2 lg:pt-2">
+                    <div class="flex items-center gap-3">
+                        <!-- =================================================================
+                             رابط ملف الـ APK المباشر:
+                             ضع رابط ملف الـ APK الخاص بلعبتك مكان الرابط الموجود داخل href=""
+                             ================================================================= -->
+                        <a id="installBtn"
+                           href="app-debug.apk"
+                           download="Ashary City Stories.apk"
+                           onclick="handleInstallClick(event)"
+                           class="w-full h-11 lg:h-12 rounded-full lg:rounded-xl bg-playBlue hover:bg-playBlueHover active:scale-[0.99] text-white font-medium text-[14px] lg:text-[15px] flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer">
+                            <span class="material-symbols-outlined text-[20px]">download</span>
+                            <span>Install</span>
+                        </a>
+
+                        <!-- زر قائمة الأمنيات على الكمبيوتر فقط -->
+                        <button onclick="showToast('Added to wishlist')" class="hidden lg:flex items-center justify-center w-12 h-12 rounded-xl border border-playBorder hover:bg-gray-50 text-playBlue shrink-0 transition-colors" title="Add to wishlist">
+                            <span class="material-symbols-outlined text-[22px]">bookmark_add</span>
+                        </button>
+                    </div>
+
+                    <!-- شريط تقدم التحميل (يظهر تلقائياً عند الضغط على زر Install) -->
+                    <div id="download-progress-box" class="hidden bg-playSurface border border-playCardBorder rounded-2xl p-3 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span id="download-status-text" class="font-medium text-playBlue flex items-center gap-1.5">
+                                <span class="w-3.5 h-3.5 border-2 border-playBlue border-t-transparent rounded-full animate-spin-fast"></span>
+                                <span>Downloading APK...</span>
+                            </span>
+                            <span id="download-percent" class="font-semibold text-playText">0%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                            <div id="download-bar" class="h-full bg-playBlue rounded-full transition-all duration-200" style="width: 0%"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-playSubtext">
+                            <span>APK Package</span>
+                            <a id="direct-fallback-link" href="#" download class="text-playBlue font-medium hover:underline">Direct link</a>
+                        </div>
+                    </div>
+
+                    <!-- النص الصغير أسفل زر التثبيت -->
+                    <div class="flex items-center justify-between px-1">
+                        <!-- عدّل النص أسفل زر Install من هنا -->
+                        <p class="text-[12px] text-playSubtext">In-app purchases</p>
+                        <p class="hidden lg:flex items-center gap-1 text-[11px] text-playSubtext">
+                            <span class="material-symbols-outlined text-[14px] text-playGreen">verified_user</span>
+                            <span>Verified APK</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. شبكة المحتوى الرئيسية (عمود واحد على الهاتف / عمودين 68% و 32% على الكمبيوتر)
+             ===================================================================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+            <!-- =================================================================
+                 العمود الأيسر الرئيسي (8 أعمدة على الكمبيوتر = 67%)
+                 يحتوي على: معرض الصور والفيديو + الوصف + التقييمات + أمان البيانات
+                 ================================================================= -->
+            <div class="lg:col-span-8 space-y-7 lg:space-y-9">
+
+                <!-- 3.1 معرض الفيديو والصور من داخل اللعبة (Media Carousel) -->
+                <section class="-mx-5 lg:mx-0">
+                    <div class="flex gap-3 lg:gap-4 overflow-x-auto no-scrollbar px-5 lg:px-0 snap-x snap-mandatory">
+                        
+                        <!-- العنصر الأول: فيديو الإعلان (Trailer)
+                             ضع رابط فيديو اليوتيوب أو MP4 داخل data-video-src=""
+                             وضع صورة الغلاف للفيديو داخل src="" في وسم img -->
+                        <div onclick="openVideoModal(this)"
+                             data-video-src="ash.mp4"
+                             class="relative w-[300px] sm:w-[340px] lg:w-[380px] h-[175px] sm:h-[195px] lg:h-[215px] rounded-[12px] lg:rounded-[16px] overflow-hidden shrink-0 snap-start cursor-pointer group bg-gray-900 shadow-xs">
+                            <img src="ash.png"
+                                 onerror="this.src='https://placehold.co/640x360/1e293b/ffffff?text=Game+Trailer'"
+                                 alt="Game Trailer Thumbnail"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                                <div class="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-black/60 backdrop-blur-xs flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined material-symbols-filled text-[28px] lg:text-[32px] ml-0.5">play_arrow</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- صورة اللعبة رقم 1 (عدّل رابط الصورة داخل src) -->
+                        <div onclick="openImageModal(this.querySelector('img').src)"
+                             class="relative w-[280px] sm:w-[320px] lg:w-[360px] h-[175px] sm:h-[195px] lg:h-[215px] rounded-[12px] lg:rounded-[16px] overflow-hidden shrink-0 snap-start cursor-pointer group bg-gray-100 shadow-xs">
+                            <img src="ash2.png"
+                                 onerror="this.src='ash2.png'"
+                                 alt="In-game Screenshot 1"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+
+                        <!-- صورة اللعبة رقم 2 (عدّل رابط الصورة داخل src) -->
+                        <div onclick="openImageModal(this.querySelector('img').src)"
+                             class="relative w-[280px] sm:w-[320px] lg:w-[360px] h-[175px] sm:h-[195px] lg:h-[215px] rounded-[12px] lg:rounded-[16px] overflow-hidden shrink-0 snap-start cursor-pointer group bg-gray-100 shadow-xs">
+                            <img src="ash3.png"
+                                 onerror="this.src='ash3.png'"
+                                 alt="In-game Screenshot 2"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+
+                        <!-- صورة اللعبة رقم 3 (عدّل رابط الصورة داخل src) -->
+                        <div onclick="openImageModal(this.querySelector('img').src)"
+                             class="relative w-[280px] sm:w-[320px] lg:w-[360px] h-[175px] sm:h-[195px] lg:h-[215px] rounded-[12px] lg:rounded-[16px] overflow-hidden shrink-0 snap-start cursor-pointer group bg-gray-100 shadow-xs">
+                            <img src="ash4.png"
+                                 onerror="this.src='ash4.png'"
+                                 alt="In-game Screenshot 3"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 3.2 قسم "About this game" (الوصف والتصنيفات) -->
+                <section class="space-y-3">
+                    <div onclick="openAboutModal()" class="flex items-center justify-between cursor-pointer group">
+                        <h2 class="font-display text-[18px] lg:text-[22px] font-medium text-playText">About this game</h2>
+                        <button class="w-9 h-9 rounded-full flex items-center justify-center group-hover:bg-gray-100 transition-colors" aria-label="Read full description">
+                            <span class="material-symbols-outlined text-[20px] text-playSubtext">arrow_forward</span>
+                        </button>
+                    </div>
+
+                    <!-- عدّل الوصف المختصر للعبة من هنا -->
+                    <p id="short-description" class="text-[14px] lg:text-[15px] leading-[1.55] text-playSubtext">
+                        This a friest storymod of Ashary City Stories in Damanhour city .
+                    </p>
+
+                    <!-- الوصف الكامل الذي يظهر في النافذة المنبثقة عند الضغط على السهم -->
+                    <div id="full-description-source" class="hidden">play the storymod of ashary city stories and enjoy with a faliobis story and good mission in damanhour .
+
+Features:
+• Hand-painted sci-fi world full of mystery
+• Unique companion mechanics with Mui
+• Offline single-player story mode
+• Full controller and touch support</div>
+
+                    <!-- تصنيفات اللعبة (Tags) - عدّل الكلمات داخل وسوم span -->
+                    <div class="flex flex-wrap gap-2 pt-1.5">
+                        <span class="px-3.5 py-1.5 text-[13px] font-medium text-playSubtext border border-playBorder rounded-[8px] bg-white hover:bg-gray-50 transition-colors">Adventure</span>
+                        <span class="px-3.5 py-1.5 text-[13px] font-medium text-playSubtext border border-playBorder rounded-[8px] bg-white hover:bg-gray-50 transition-colors">Immersive</span>
+                        <span class="px-3.5 py-1.5 text-[13px] font-medium text-playSubtext border border-playBorder rounded-[8px] bg-white hover:bg-gray-50 transition-colors">Single player</span>
+                        <span class="px-3.5 py-1.5 text-[13px] font-medium text-playSubtext border border-playBorder rounded-[8px] bg-white hover:bg-gray-50 transition-colors">Cars</span>
+                        <span class="px-3.5 py-1.5 text-[13px] font-medium text-playSubtext border border-playBorder rounded-[8px] bg-white hover:bg-gray-50 transition-colors">Offline</span>
+                        <span class="px-3.5 py-1.5 text-[13px] font-medium text-playSubtext border border-playBorder rounded-[8px] bg-white hover:bg-gray-50 transition-colors">Stylized</span>
+                    </div>
+                </section>
+
+                <!-- 3.3 قسم "Ratings and reviews" -->
+                <section class="space-y-3 pt-1">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-display text-[18px] lg:text-[22px] font-medium text-playText">Ratings and reviews</h2>
+                        <button onclick="openReviewModal()" class="text-xs lg:text-sm font-medium text-playBlue hover:bg-blue-50 px-3.5 py-1.5 rounded-full transition-colors">
+                            Write a review
+                        </button>
+                    </div>
+
+                    <p class="text-[12px] lg:text-[13px] leading-[1.45] text-playSubtext flex items-start gap-1.5">
+                        <span>Ratings and reviews are verified and are from people who use the same type of device that you use</span>
+                        <span class="material-symbols-outlined text-[15px] mt-0.5 shrink-0">info</span>
+                    </p>
+
+                    <div id="reviews-list" class="pt-1 space-y-3">
+                        <p id="no-reviews-text" class="text-[13px] text-playSubtext">No reviews yet</p>
+                    </div>
+                </section>
+
+                <!-- 3.4 قسم "Data safety" (بطاقات أمان البيانات) -->
+                <section class="space-y-3 pt-1">
+                    <div onclick="openAboutModal()" class="flex items-center justify-between cursor-pointer group">
+                        <h2 class="font-display text-[18px] lg:text-[22px] font-medium text-playText">Data safety</h2>
+                        <button class="w-9 h-9 rounded-full flex items-center justify-center group-hover:bg-gray-100 transition-colors" aria-label="Data safety details">
+                            <span class="material-symbols-outlined text-[20px] text-playSubtext">arrow_forward</span>
+                        </button>
+                    </div>
+
+                    <!-- البطاقات الثلاث (تتحول إلى شبكة 3 أعمدة على الكمبيوتر وتمرير أفقي على الهاتف) -->
+                    <div class="-mx-5 px-5 lg:mx-0 lg:px-0 flex lg:grid lg:grid-cols-3 gap-3 lg:gap-4 overflow-x-auto no-scrollbar snap-x">
+                        <!-- بطاقة 1 -->
+                        <div class="min-w-[155px] w-[155px] lg:w-auto min-h-[195px] lg:min-h-[175px] border border-playCardBorder rounded-[12px] lg:rounded-[16px] p-4 flex flex-col justify-between snap-start bg-white">
+                            <div>
+                                <div class="flex items-center justify-between text-playSubtext mb-3">
+                                    <span class="material-symbols-outlined text-[20px]">share</span>
+                                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                                </div>
+                                <p class="text-[13px] font-medium text-playText leading-snug">
+                                    No data shared with third parties
+                                </p>
+                            </div>
+                            <p class="text-[11px] text-playSubtext leading-tight pt-4">
+                                <span class="underline">Learn more</span> about how developers declare sharing
+                            </p>
+                        </div>
+
+                        <!-- بطاقة 2 -->
+                        <div class="min-w-[155px] w-[155px] lg:w-auto min-h-[195px] lg:min-h-[175px] border border-playCardBorder rounded-[12px] lg:rounded-[16px] p-4 flex flex-col justify-between snap-start bg-white">
+                            <div>
+                                <div class="flex items-center justify-between text-playSubtext mb-3">
+                                    <span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+                                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                                </div>
+                                <p class="text-[13px] font-medium text-playText leading-snug">
+                                    Collects up to 2 data types
+                                </p>
+                            </div>
+                            <p class="text-[11px] text-playSubtext leading-tight pt-4">
+                                Location, App info and performance
+                            </p>
+                        </div>
+
+                        <!-- بطاقة 3 -->
+                        <div class="min-w-[155px] w-[155px] lg:w-auto min-h-[195px] lg:min-h-[175px] border border-playCardBorder rounded-[12px] lg:rounded-[16px] p-4 flex flex-col justify-between snap-start bg-white">
+                            <div>
+                                <div class="flex items-center justify-between text-playSubtext mb-3">
+                                    <span class="material-symbols-outlined text-[20px]">lock</span>
+                                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                                </div>
+                                <p class="text-[13px] font-medium text-playText leading-snug">
+                                    Data is encrypted in transit
+                                </p>
+                            </div>
+                            <p class="text-[11px] text-playSubtext leading-tight pt-4">
+                                Your connection is secure
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] lg:text-[12px] leading-[1.5] text-playSubtext pt-1">
+                        Data privacy and security practices may vary based on your use, region, and age. The developer provided this information and may update it over time.
+                    </p>
+                </section>
+
+            </div>
+
+            <!-- =================================================================
+                 العمود الأيمن الجانبي (4 أعمدة على الكمبيوتر = 33%)
+                 يحتوي على: App support + Similar games (عمودي على الكمبيوتر وأفقي على الهاتف)
+                 ================================================================= -->
+            <aside class="lg:col-span-4 space-y-7 lg:space-y-8">
+
+                <!-- 3.5 قسم "App support" -->
+                <section id="support-section" class="lg:border lg:border-playCardBorder lg:rounded-2xl lg:p-5">
+                    <button onclick="toggleSupport()" class="w-full py-1 flex items-center justify-between text-left group">
+                        <h2 class="font-display text-[18px] lg:text-[20px] font-medium text-playText">App support</h2>
+                        <span id="support-chevron" class="material-symbols-outlined text-[22px] text-playSubtext transition-transform duration-200 lg:rotate-180">
+                            expand_more
+                        </span>
+                    </button>
+
+                    <!-- مفتوح افتراضياً على الكمبيوتر وقابل للطي على الهاتف -->
+                    <div id="support-content" class="hidden lg:block pt-3 space-y-3.5 text-[14px]">
+                        <!-- عدّل رابط الموقع الإلكتروني هنا -->
+                        <a href="https://yourgamewebsite.com" target="_blank" class="flex items-center gap-3.5 text-playText hover:text-playBlue">
+                            <span class="material-symbols-outlined text-[20px] text-playSubtext">language</span>
+                            <div>
+                                <div class="font-medium">Website</div>
+                                <div class="text-xs text-playSubtext">https://yourgamewebsite.com</div>
+                            </div>
+                        </a>
+                        <!-- عدّل البريد الإلكتروني للدعم هنا -->
+                        <a href="mailto:support@yourgamewebsite.com" class="flex items-center gap-3.5 text-playText hover:text-playBlue">
+                            <span class="material-symbols-outlined text-[20px] text-playSubtext">mail</span>
+                            <div>
+                                <div class="font-medium">Support email</div>
+                                <div class="text-xs text-playSubtext">support@yourgamewebsite.com</div>
+                            </div>
+                        </a>
+                        <!-- عدّل رابط سياسة الخصوصية هنا -->
+                        <a href="https://yourgamewebsite.com/privacy" target="_blank" class="flex items-center gap-3.5 text-playText hover:text-playBlue">
+                            <span class="material-symbols-outlined text-[20px] text-playSubtext">shield</span>
+                            <div>
+                                <div class="font-medium">Privacy policy</div>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- 3.6 قسم "Similar games" (أفقي على الهاتف وعمودي في الشريط الجانبي على الكمبيوتر مثل متجر Google Play تماماً) -->
+                <section class="space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-display text-[18px] lg:text-[20px] font-medium text-playText">Agamy.Dev games</h2>
+                        <span class="material-symbols-outlined text-[20px] text-playSubtext">arrow_forward</span>
+                    </div>
+
+                    <div class="-mx-5 px-5 lg:mx-0 lg:px-0 flex lg:flex-col gap-3.5 lg:gap-3 overflow-x-auto no-scrollbar snap-x">
+                        
+                        <!-- لعبة مشابهة 1 -->
+                        <a href="#" class="w-[104px] lg:w-full shrink-0 snap-start flex flex-col lg:flex-row lg:items-center gap-1.5 lg:gap-3.5 lg:p-2 lg:-mx-2 lg:rounded-xl lg:hover:bg-gray-50 transition-colors group">
+                            <img src="aga.png"
+                                 onerror="this.src='aga.png'"
+                                 alt="Among the Sleep"
+                                 class="w-[104px] h-[104px] lg:w-[60px] lg:h-[60px] rounded-[20px] lg:rounded-[14px] object-cover border border-gray-100 shrink-0">
+                            <div class="min-w-0">
+                                <div class="text-[12px] lg:text-[14px] lg:font-medium text-playText leading-tight line-clamp-2 lg:truncate">Agamy tab</div>
+                                <div class="hidden lg:block text-[12px] text-playSubtext truncate">Agamy.dev</div>
+                                <div class="text-[11px] lg:text-[12px] text-playSubtext flex items-center gap-0.5 mt-0.5">4.2 ★</div>
+                            </div>
+                        </a>
+
+                        <!-- لعبة مشابهة 2 -->
+                        <a href="#" class="w-[104px] lg:w-full shrink-0 snap-start flex flex-col lg:flex-row lg:items-center gap-1.5 lg:gap-3.5 lg:p-2 lg:-mx-2 lg:rounded-xl lg:hover:bg-gray-50 transition-colors group">
+                            <img src="inve.png"
+                                 onerror="this.src='inve.png'"
+                                 alt="Tiny Robots Recharged"
+                                 class="w-[104px] h-[104px] lg:w-[60px] lg:h-[60px] rounded-[20px] lg:rounded-[14px] object-cover border border-gray-100 shrink-0">
+                            <div class="min-w-0">
+                                <div class="text-[12px] lg:text-[14px] lg:font-medium text-playText leading-tight line-clamp-2 lg:truncate">Agamy Invenders</div>
+                                <div class="hidden lg:block text-[12px] text-playSubtext truncate">Agamy.dev</div>
+                                <div class="text-[11px] lg:text-[12px] text-playSubtext flex items-center gap-0.5 mt-0.5">4.4 ★</div>
+                            </div>
+                        </a>
+
+                        <!-- لعبة مشابهة 3 -->
+                        <a href="#" class="w-[104px] lg:w-full shrink-0 snap-start flex flex-col lg:flex-row lg:items-center gap-1.5 lg:gap-3.5 lg:p-2 lg:-mx-2 lg:rounded-xl lg:hover:bg-gray-50 transition-colors group">
+                            <img src="hun.png"
+                                 onerror="this.src='hun.png'"
+                                 alt="Timelie"
+                                 class="w-[104px] h-[104px] lg:w-[60px] lg:h-[60px] rounded-[20px] lg:rounded-[14px] object-cover border border-gray-100 shrink-0">
+                            <div class="min-w-0">
+                                <div class="text-[12px] lg:text-[14px] lg:font-medium text-playText leading-tight line-clamp-2 lg:truncate">Agamy hunter</div>
+                                <div class="hidden lg:block text-[12px] text-playSubtext truncate">Agamy.dev</div>
+                                <div class="text-[11px] lg:text-[12px] text-playSubtext flex items-center gap-0.5 mt-0.5">4.5 ★</div>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+
+            </aside>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         4. شريط التنقل السفلي (يظهر على الهواتف فقط ويختفي تلقائياً على الكمبيوتر)
+         ========================================================================= -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 w-full bg-[#F8FAFD] border-t border-gray-200/80 px-2 py-1.5 flex items-center justify-around z-30">
+        <button onclick="switchNav(this)" class="nav-item flex flex-col items-center gap-0.5 py-1 px-3 group">
+            <div class="nav-pill w-14 h-7 rounded-full bg-playLightBlue flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined material-symbols-filled text-[20px] text-[#001D35]">sports_esports</span>
+            </div>
+            <span class="text-[11px] font-medium text-[#001D35]">Games</span>
+        </button>
+
+        <button onclick="switchNav(this)" class="nav-item flex flex-col items-center gap-0.5 py-1 px-3 group">
+            <div class="nav-pill w-14 h-7 rounded-full flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[20px] text-playSubtext">grid_view</span>
+            </div>
+            <span class="text-[11px] font-medium text-playSubtext">Apps</span>
+        </button>
+
+        <button onclick="switchNav(this)" class="nav-item flex flex-col items-center gap-0.5 py-1 px-3 group">
+            <div class="nav-pill w-14 h-7 rounded-full flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[20px] text-playSubtext">search</span>
+            </div>
+            <span class="text-[11px] font-medium text-playSubtext">Search</span>
+        </button>
+
+        <button onclick="switchNav(this)" class="nav-item flex flex-col items-center gap-0.5 py-1 px-3 group">
+            <div class="nav-pill w-14 h-7 rounded-full flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[20px] text-playSubtext">book</span>
+            </div>
+            <span class="text-[11px] font-medium text-playSubtext">Books</span>
+        </button>
+
+        <button onclick="switchNav(this)" class="nav-item flex flex-col items-center gap-0.5 py-1 px-3 group">
+            <div class="nav-pill w-14 h-7 rounded-full flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[20px] text-playSubtext">person</span>
+            </div>
+            <span class="text-[11px] font-medium text-playSubtext">You</span>
+        </button>
+    </nav>
+
+    <!-- =========================================================================
+         5. النوافذ المنبثقة (تشغيل الفيديو / تكبير الصور / الوصف الكامل / التقييم)
+         ========================================================================= -->
+    
+    <!-- نافذة عرض الفيديو والصور -->
+    <div id="media-modal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col justify-between p-4">
+        <div class="max-w-[1200px] w-full mx-auto flex items-center justify-between text-white">
+            <span id="media-modal-title" class="text-sm font-medium opacity-80">Media Preview</span>
+            <button onclick="closeMediaModal()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div id="media-modal-body" class="flex-1 flex items-center justify-center my-4 overflow-hidden"></div>
+    </div>
+
+    <!-- نافذة الوصف الكامل للعبة -->
+    <div id="about-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-[540px] max-h-[85vh] rounded-t-3xl sm:rounded-3xl p-6 flex flex-col shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                <div class="flex items-center gap-3">
+                    <img id="modal-about-icon" src="" class="w-10 h-10 rounded-xl object-cover" alt="">
+                    <div>
+                        <h3 id="modal-about-title" class="font-medium text-base text-playText">About this game</h3>
+                        <p class="text-xs text-playSubtext">Full details</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('about-modal')" class="w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div id="modal-about-body" class="overflow-y-auto py-4 space-y-4 text-sm text-playSubtext leading-relaxed whitespace-pre-line"></div>
+        </div>
+    </div>
+
+    <!-- نافذة كتابة تقييم -->
+    <div id="review-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-[420px] rounded-3xl p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-medium text-playText">Write a review</h3>
+                <button onclick="closeModal('review-modal')" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+            <div class="flex items-center justify-center gap-2 py-2">
+                <button type="button" onclick="setRating(1)" class="star-btn text-3xl text-amber-400">★</button>
+                <button type="button" onclick="setRating(2)" class="star-btn text-3xl text-amber-400">★</button>
+                <button type="button" onclick="setRating(3)" class="star-btn text-3xl text-amber-400">★</button>
+                <button type="button" onclick="setRating(4)" class="star-btn text-3xl text-amber-400">★</button>
+                <button type="button" onclick="setRating(5)" class="star-btn text-3xl text-amber-400">★</button>
+            </div>
+            <input id="reviewer-name" type="text" placeholder="Your Name" class="w-full px-3.5 py-2.5 text-sm border border-playBorder rounded-xl focus:outline-none focus:border-playBlue">
+            <textarea id="reviewer-text" rows="3" placeholder="Share your experience with this game..." class="w-full px-3.5 py-2.5 text-sm border border-playBorder rounded-xl focus:outline-none focus:border-playBlue"></textarea>
+            <button onclick="submitReview()" class="w-full py-2.5 rounded-full bg-playBlue text-white text-sm font-medium hover:bg-playBlueHover">
+                Post Review
+            </button>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق -->
+    <div id="toast" class="fixed bottom-24 lg:bottom-8 left-1/2 -translate-x-1/2 z-50 bg-[#323232] text-white text-xs px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap"></div>
+
+    <!-- =========================================================================
+         6. كود التفاعل (يقوم بقراءة البيانات من HTML تلقائياً وتشغيل التحميل والفيديو)
+         ========================================================================= -->
+    <script>
+        let isDownloading = false;
+        let selectedRating = 5;
+        let reviews = [];
+
+        // تشغيل شريط التحميل ثم تنزيل ملف الـ APK الموجود في href
+        function handleInstallClick(event) {
+            event.preventDefault();
+            if (isDownloading) return;
+            isDownloading = true;
+
+            const installBtn = document.getElementById('installBtn');
+            const apkUrl = installBtn.getAttribute('href');
+            const apkFilename = installBtn.getAttribute('download') || 'game.apk';
+
+            const progressBox = document.getElementById('download-progress-box');
+            const bar = document.getElementById('download-bar');
+            const percentText = document.getElementById('download-percent');
+            const statusText = document.getElementById('download-status-text');
+            document.getElementById('direct-fallback-link').href = apkUrl;
+
+            installBtn.classList.add('opacity-80');
+            progressBox.classList.remove('hidden');
+            bar.style.width = '0%';
+            percentText.textContent = '0%';
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 18) + 14;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    bar.style.width = '100%';
+                    percentText.textContent = '100%';
+                    statusText.innerHTML = `<span class="material-symbols-outlined text-[16px]">check_circle</span> <span>Download started!</span>`;
+                    installBtn.classList.remove('opacity-80');
+                    isDownloading = false;
+
+                    // بدء التحميل الفعلي لملف الـ APK
+                    const tempLink = document.createElement('a');
+                    tempLink.href = apkUrl;
+                    tempLink.setAttribute('download', apkFilename);
+                    tempLink.target = '_blank';
+                    document.body.appendChild(tempLink);
+                    tempLink.click();
+                    document.body.removeChild(tempLink);
+                } else {
+                    bar.style.width = `${progress}%`;
+                    percentText.textContent = `${progress}%`;
+                }
+            }, 200);
+        }
+
+        // تشغيل فيديو الإعلان (YouTube أو MP4)
+        function openVideoModal(element) {
+            const url = (element.getAttribute('data-video-src') || '').trim();
+            if (!url) return;
+
+            const modal = document.getElementById('media-modal');
+            const body = document.getElementById('media-modal-body');
+            document.getElementById('media-modal-title').textContent = document.getElementById('game-title').textContent + ' - Trailer';
+
+            if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                let embedUrl = url;
+                if (url.includes('watch?v=')) {
+                    const vidId = url.split('watch?v=')[1].split('&')[0];
+                    embedUrl = `https://www.youtube.com/embed/${vidId}?autoplay=1`;
+                } else if (url.includes('youtu.be/')) {
+                    const vidId = url.split('youtu.be/')[1].split('?')[0];
+                    embedUrl = `https://www.youtube.com/embed/${vidId}?autoplay=1`;
+                }
+                body.innerHTML = `<iframe class="w-full max-w-4xl aspect-video rounded-xl" src="${embedUrl}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            } else {
+                body.innerHTML = `<video class="w-full max-w-4xl max-h-[78vh] rounded-xl" controls autoplay playsinline src="${url}"></video>`;
+            }
+            modal.classList.remove('hidden');
+        }
+
+        // تكبير صور اللعبة
+        function openImageModal(src) {
+            const modal = document.getElementById('media-modal');
+            const body = document.getElementById('media-modal-body');
+            document.getElementById('media-modal-title').textContent = document.getElementById('game-title').textContent;
+            body.innerHTML = `<img src="${src}" class="max-w-full max-h-[82vh] rounded-xl object-contain">`;
+            modal.classList.remove('hidden');
+        }
+
+        function closeMediaModal() {
+            document.getElementById('media-modal-body').innerHTML = '';
+            document.getElementById('media-modal').classList.add('hidden');
+        }
+
+        // فتح نافذة الوصف الكامل
+        function openAboutModal() {
+            document.getElementById('modal-about-icon').src = document.getElementById('game-icon').src;
+            document.getElementById('modal-about-title').textContent = document.getElementById('game-title').textContent;
+            document.getElementById('modal-about-body').textContent = document.getElementById('full-description-source').textContent;
+            document.getElementById('about-modal').classList.remove('hidden');
+        }
+
+        function openReviewModal() {
+            document.getElementById('review-modal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function toggleSupport() {
+            const content = document.getElementById('support-content');
+            const chevron = document.getElementById('support-chevron');
+            content.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        function toggleMenuDropdown() {
+            document.getElementById('menu-dropdown').classList.toggle('hidden');
+        }
+
+        function switchNav(btn) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                const pill = item.querySelector('.nav-pill');
+                const icon = item.querySelector('.material-symbols-outlined');
+                const label = item.querySelector('span:last-child');
+                pill.classList.remove('bg-playLightBlue');
+                icon.classList.remove('material-symbols-filled', 'text-[#001D35]');
+                icon.classList.add('text-playSubtext');
+                label.classList.remove('text-[#001D35]');
+                label.classList.add('text-playSubtext');
+            });
+
+            const pill = btn.querySelector('.nav-pill');
+            const icon = btn.querySelector('.material-symbols-outlined');
+            const label = btn.querySelector('span:last-child');
+            pill.classList.add('bg-playLightBlue');
+            icon.classList.add('material-symbols-filled', 'text-[#001D35]');
+            icon.classList.remove('text-playSubtext');
+            label.classList.add('text-[#001D35]');
+            label.classList.remove('text-playSubtext');
+        }
+
+        function setRating(stars) {
+            selectedRating = stars;
+            document.querySelectorAll('.star-btn').forEach((btn, idx) => {
+                btn.classList.toggle('text-amber-400', idx < stars);
+                btn.classList.toggle('text-gray-300', idx >= stars);
+            });
+        }
+
+        function submitReview() {
+            const name = document.getElementById('reviewer-name').value.trim() || 'Player';
+            const text = document.getElementById('reviewer-text').value.trim();
+            if (!text) return;
+
+            reviews.unshift({
+                name,
+                rating: selectedRating,
+                text,
+                date: new Date().toLocaleDateString()
+            });
+            document.getElementById('reviewer-name').value = '';
+            document.getElementById('reviewer-text').value = '';
+            closeModal('review-modal');
+
+            const list = document.getElementById('reviews-list');
+            list.innerHTML = reviews.map(r => `
+                <div class="py-2.5 border-b border-gray-100 last:border-none space-y-1">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-full bg-playLightBlue text-playBlue text-xs font-bold flex items-center justify-center">
+                                ${r.name.charAt(0).toUpperCase()}
+                            </div>
+                            <span class="text-xs font-medium text-playText">${r.name}</span>
+                        </div>
+                        <span class="text-[11px] text-playSubtext">${r.date}</span>
+                    </div>
+                    <div class="text-xs text-amber-500 tracking-tighter">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+                    <p class="text-xs text-playSubtext leading-relaxed">${r.text}</p>
+                </div>
+            `).join('');
+        }
+
+        function shareGame() {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Store link copied to clipboard!');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2600);
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('menu-dropdown');
+            if (dropdown && !dropdown.classList.contains('hidden') && !e.target.closest('header')) {
+                dropdown.classList.add('hidden');
+            }
+        });
+    </script>
+    <script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js");
+    });
+}
+</script>
+</body>
+</html>
